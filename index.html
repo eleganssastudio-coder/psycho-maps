@@ -10,9 +10,10 @@
 <meta property="og:site_name" content="Psytoria">
 <meta property="og:description" content="354 визуални учебни карти в 7 тома. Избери темата, която учиш сега, или вземи цялата колекция.">
 <meta property="og:image" content="img/card5.webp">
+<link rel="icon" type="image/svg+xml" href="img/logo-icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&family=Playfair+Display:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#FBF7F0; --paper2:#F4EDE1; --ink:#1F2230; --ink2:#4A4E5E; --muted:#7A7E8C;
@@ -40,7 +41,8 @@ section{padding:96px 0}
 /* NAV */
 nav{position:sticky;top:0;z-index:50;background:rgba(251,247,240,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{font-family:"Playfair Display",serif;font-weight:700;font-size:26px;letter-spacing:-.01em;text-decoration:none}
+.logo{display:inline-flex;align-items:center;gap:10px;font-family:Lora,Georgia,serif;font-weight:700;font-size:27px;letter-spacing:-.01em;color:#3E5447;text-decoration:none;line-height:1}
+.logo img{height:40px;width:auto;margin-top:6px}
 .logo span{color:var(--wine)}
 nav .links{display:flex;gap:28px;align-items:center;font-size:15px;font-weight:600}
 nav .links a{text-decoration:none;color:var(--ink2)}
@@ -266,7 +268,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <nav>
   <div class="wrap">
-    <a class="logo" href="#">Psy<span>toria</span></a>
+    <a class="logo" href="#" aria-label="Psytoria – начало"><img src="img/logo-icon.svg" alt="">Psytoria</a>
     <div class="links">
       <a href="#problem">Как помага</a>
       <a href="#volumes">Томовете</a>
@@ -480,7 +482,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <footer>
   <div class="wrap">
-    <div><b style="color:var(--ink);font-family:'Playfair Display',serif;font-size:18px">Psy<span style="color:var(--wine)">toria</span></b> · PSYCHO MAPS – визуална енциклопедия на психологията</div>
+    <div><b class="logo" style="font-size:20px;vertical-align:middle"><img src="img/logo-icon.svg" alt="" style="height:28px">Psytoria</b> · PSYCHO MAPS – визуална енциклопедия на психологията</div>
     <div>© <span id="yr"></span> Psytoria. Всички права запазени.</div>
   </div>
 </footer>
