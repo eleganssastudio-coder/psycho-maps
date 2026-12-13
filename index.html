@@ -161,8 +161,15 @@ label{display:block;font-weight:700;font-size:15px;margin:0 0 10px}
 .o.sel{border-color:var(--wine);background:#FDF5F7}
 .o.bundle{border-width:2px}
 .o.bundle .badge{display:inline-block;background:var(--wine);color:#fff;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:6px;margin-left:6px;vertical-align:2px}
-input[type=email]{width:100%;font:inherit;padding:15px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper)}
-input[type=email]:focus{outline:none;border-color:var(--wine);background:#fff}
+input[type=email],input[type=text]{width:100%;font:inherit;font-size:16px;padding:15px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper)}
+input[type=email]:focus,input[type=text]:focus{outline:none;border-color:var(--wine);background:#fff}
+.step{display:flex;align-items:center;gap:10px;font-family:"Playfair Display",serif;font-size:20px;font-weight:600;margin:6px 0 16px}
+.step i{font-style:normal;font-family:Manrope,sans-serif;font-size:13px;font-weight:800;width:26px;height:26px;border-radius:50%;background:var(--wine);color:#fff;display:grid;place-items:center}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:600px){.fields{grid-template-columns:1fr}}
+.chk{display:flex;gap:12px;align-items:flex-start;font-weight:500;font-size:14px;color:var(--ink2);margin:14px 0 0;cursor:pointer;line-height:1.45}
+.chk input{accent-color:var(--wine);width:20px;height:20px;flex:0 0 auto;margin-top:1px}
+.chk b{color:var(--wine)}
 .hint{font-size:14px;color:var(--muted);margin-top:8px}
 .summary{margin:28px 0 22px;padding:20px 22px;border-radius:16px;background:var(--paper2);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .summary .lbl{font-size:14px;color:var(--ink2)}
@@ -361,13 +368,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <h2>Избери какво искаш да получиш</h2>
     <p class="sub">Цената се обновява веднага. Файловете пристигат на имейла ти след плащане.</p>
     <form class="card" id="orderForm" novalidate>
-      <label>Избери том или пълен комплект</label>
+      <div class="step"><i>1</i>Избери том или пълен комплект</div>
       <div class="opts" id="opts" role="radiogroup"></div>
 
-      <label for="email">Имейл за получаване на файловете</label>
-      <input type="email" id="email" name="email" placeholder="ime@primer.bg" autocomplete="email" required>
+      <div class="step"><i>2</i>Твоите данни</div>
+      <div class="fields">
+        <div>
+          <label for="name">Име и фамилия</label>
+          <input type="text" id="name" name="name" placeholder="Мария Иванова" autocomplete="name" required>
+          <div class="err" id="nameErr">Моля, въведи името си.</div>
+        </div>
+        <div>
+          <label for="email">Имейл за получаване на файловете</label>
+          <input type="email" id="email" name="email" placeholder="ime@primer.bg" autocomplete="email" inputmode="email" required>
+          <div class="err" id="emailErr">Моля, въведи валиден имейл адрес.</div>
+        </div>
+      </div>
       <div class="hint">След плащане ще получиш избраните файлове на този имейл.</div>
-      <div class="err" id="emailErr">Моля, въведи валиден имейл адрес.</div>
+
+      <label class="chk"><input type="checkbox" id="gdpr" required><span>Съгласен/на съм личните ми данни (име и имейл) да бъдат обработвани за изпълнение на поръчката и изпращане на файловете. <b>*</b></span></label>
+      <div class="err" id="gdprErr">Нужно е съгласието ти, за да изпратим файловете.</div>
+      <label class="chk"><input type="checkbox" id="news"><span>Искам да получавам новини за нови томове и отстъпки. Мога да се отпиша по всяко време.</span></label>
 
       <div class="summary">
         <div class="lbl">Избрано:<b id="selName">—</b><div id="saveNote" class="savenote"></div><div id="upsell" class="upsell"></div></div>
@@ -409,6 +430,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 const PAYMENT_LINKS = {
   bundle: "", v1: "", v2: "", v3: "", v4: "", v5: "", v6: "", v7: ""
 };
+/* Къде да се пращат данните на клиента (име, имейл...). Засега само се пазят в браузъра.
+   По-късно тук ще се свърже Google Sheet / имейл известие. */
+function saveLead(lead){ try{ localStorage.setItem("pm_lead", JSON.stringify(lead)); }catch(e){} }
 const VOL_PRICE = 6.99, BUNDLE_PRICE = 19.99, BUNDLE_OLD = 49.99;
 
 const VOLS = [
@@ -498,11 +522,20 @@ update();
 /* Submit */
 document.getElementById("orderForm").addEventListener("submit",e=>{
   e.preventDefault();
-  const em=document.getElementById("email"),err=document.getElementById("emailErr");
-  const ok=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim());
-  err.style.display=ok?"none":"block";if(!ok){em.focus();return;}
-  const id=opts.querySelector("input:checked").value,link=PAYMENT_LINKS[id];
-  if(link){window.location.href=link;}else{document.getElementById("notice").style.display="block";}
+  const $=x=>document.getElementById(x);
+  const nm=$("name"),em=$("email"),gd=$("gdpr");
+  const checks=[
+    [nm,"nameErr",nm.value.trim().length>=2],
+    [em,"emailErr",/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim())],
+    [gd,"gdprErr",gd.checked]];
+  let first=null;
+  checks.forEach(([el,er,ok])=>{$(er).style.display=ok?"none":"block";if(!ok&&!first)first=el;});
+  if(first){first.focus();return;}
+  const id=opts.querySelector("input:checked").value,o=OPTIONS.find(x=>x.id===id);
+  const lead={name:nm.value.trim(),email:em.value.trim(),item:o.name,price:o.price,newsletter:$("news").checked,consent:true,date:new Date().toISOString()};
+  saveLead(lead);
+  const link=PAYMENT_LINKS[id];
+  if(link){window.location.href=link;}else{$("notice").style.display="block";}
 });
 
 /* Lightbox */
