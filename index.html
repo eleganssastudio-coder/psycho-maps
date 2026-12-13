@@ -617,10 +617,11 @@ document.getElementById("orderForm").addEventListener("submit",async e=>{
 
 /* Hero deck */
 {
-  const deckCards=[5,9,13,16,20,1,11,4];
+  const deckCards=["v1-cover",1,"v1-a",5,9,13,16,20,"v1-d",11];
   const deck=$("deck"),dots=$("deckDots"),cap=$("deckCap");
-  const volOf=n=>VOLS[Math.floor((n-1)/3)];
-  deck.innerHTML=deckCards.map((n,i)=>`<img src="img/card${n}.webp" alt="Примерна карта от Том ${volOf(n).n}" data-p="${i<5?i:4}" style="${i<5?"":"opacity:0"}">`).join("");
+  const volOf=n=>typeof n==="string"?VOLS[0]:VOLS[Math.floor((n-1)/3)];
+  const src=n=>typeof n==="string"?`img/${n}.webp`:`img/card${n}.webp`;
+  deck.innerHTML=deckCards.map((n,i)=>`<img src="${src(n)}" alt="Примерна карта от Том ${volOf(n).n}" data-p="${i<5?i:4}" style="${i<5?"":"opacity:0"}">`).join("");
   dots.innerHTML=deckCards.map(()=>"<span></span>").join("");
   let order=deckCards.map((_,i)=>i),cur=0;
   const imgs=[...deck.children];
@@ -647,8 +648,8 @@ document.getElementById("orderForm").addEventListener("submit",async e=>{
 
 /* Marquee rows */
 {
-  const a=[1,4,7,10,13,16,19,2,5,8,11],b=[14,17,20,3,6,9,12,15,18,21];
-  const html=(l,hide)=>l.map(n=>`<img src="img/card${n}.webp" alt="Примерна карта" loading="lazy"${hide?' aria-hidden="true"':""}>`).join("");
+  const a=[1,"v1-a",4,7,10,13,16,19,"v1-c",2,5,8,11],b=["v1-b",14,17,20,3,6,"v1-d",9,12,15,18,21];
+  const html=(l,hide)=>l.map(n=>`<img src="${typeof n==="string"?`img/${n}.webp`:`img/card${n}.webp`}" alt="Примерна карта" loading="lazy"${hide?' aria-hidden="true"':""}>`).join("");
   $("row1").innerHTML=html(a)+html(a,1);
   $("row2").innerHTML=html(b)+html(b,1);
 }
