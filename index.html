@@ -163,8 +163,11 @@ nav .btn{padding:10px 20px;font-size:14px}
 .vol-nav{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 28px}
 .vol-nav button{font-family:inherit;border:1px solid var(--line);background:#fff;padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px;cursor:pointer;color:var(--ink2)}
 .vol-nav button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.vol{display:none;grid-template-columns:1fr 1fr;gap:56px;background:#fff;border-radius:28px;padding:48px;border:1px solid var(--line);position:relative;overflow:hidden}
+.vol{display:none;gap:30px;background:#fff;border-radius:28px;padding:48px;border:1px solid var(--line);position:relative;overflow:hidden}
 .vol.on{display:grid}
+.vol .cnt{margin-bottom:0}
+.vol .info{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding-top:12px;border-top:1px solid var(--line)}
+.vol .info .hook{margin-top:18px}.vol .info h4{margin-top:22px}
 .vol .blob{width:380px;height:380px;right:-120px;top:-140px;opacity:.6}
 .vol > *:not(.blob){position:relative;z-index:1}
 .vol .num{font-family:"Playfair Display",serif;font-size:15px;font-weight:700;color:var(--wine);letter-spacing:.06em}
@@ -176,13 +179,13 @@ nav .btn{padding:10px 20px;font-size:14px}
 .vol ul{list-style:none;display:grid;gap:9px;margin-bottom:26px}
 .vol li{padding-left:22px;position:relative;font-size:15px;color:var(--ink2)}
 .vol li:before{content:"";position:absolute;left:0;top:9px;width:9px;height:9px;border-radius:50%;background:var(--wine);opacity:.7}
-.vol .row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.vol .buy{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .vol .p{font-family:"Playfair Display",serif;font-size:30px;font-weight:700}
-.thumbs{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;align-content:start}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-content:start}
 .thumbs img{border-radius:8px;border:1px solid var(--line);box-shadow:0 10px 24px -14px rgba(31,34,48,.4);cursor:zoom-in;transition:transform .2s;background:#fff}
 .thumbs img:hover{transform:translateY(-4px)}
-.thumbs img:first-child{grid-row:span 2}
-@media(max-width:900px){.vol{grid-template-columns:1fr;padding:28px}.vol.on{display:grid}}
+@media(max-width:900px){.vol{padding:28px}.vol .info{grid-template-columns:1fr;gap:0}}
+@media(max-width:600px){.thumbs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -28px;padding:6px 28px 14px}.thumbs img{flex:0 0 78%;scroll-snap-align:center}}
 
 /* ORDER */
 .order .card{max-width:680px;margin:40px auto 0;background:#fff;border-radius:28px;border:1px solid var(--line);padding:44px;box-shadow:var(--shadow)}
@@ -546,12 +549,12 @@ VOLS.forEach((v,i)=>{
   const b=document.createElement("button");b.type="button";b.textContent="Том "+v.n;b.dataset.i=i;nav.appendChild(b);
   const el=document.createElement("article");el.className="vol";el.id="vol-"+v.id;
   el.innerHTML=`<div class="blob" style="background:${v.col}"></div>
-   <div><div class="num">ТОМ ${v.n}</div><h3>${v.t}</h3><span class="cnt">${v.c} карти</span>
-   <p class="hook">${v.hook}</p><p class="desc">${v.d}</p><h4>Какво ще намериш вътре</h4>
-   <ul>${v.li.map(x=>`<li>${x}</li>`).join("")}</ul>
-   <div class="row"><span class="p">${eur(VOL_PRICE)}</span><a class="btn" href="#order" data-pick="${v.id}">Избери Том ${v.n}</a>
+   <div class="vhead"><div class="num">ТОМ ${v.n}</div><h3>${v.t}</h3><span class="cnt">${v.c} карти</span></div>
+   <div class="thumbs">${v.img.map(n=>`<img src="img/card${n}.webp" alt="Примерна карта от Том ${v.n}">`).join("")}</div>
+   <div class="info"><div><p class="hook">${v.hook}</p><p class="desc">${v.d}</p>
+   <div class="buy"><span class="p">${eur(VOL_PRICE)}</span><a class="btn" href="#order" data-pick="${v.id}">Избери Том ${v.n}</a>
    <a href="#order" data-pick="bundle" style="font-size:14px;font-weight:700;color:var(--wine)">или всички 7 за ${eur(BUNDLE_PRICE)}</a></div></div>
-   <div class="thumbs">${v.img.map(n=>`<img src="img/card${n}.webp" alt="Примерна карта от Том ${v.n}">`).join("")}</div>`;
+   <div><h4>Какво ще намериш вътре</h4><ul>${v.li.map(x=>`<li>${x}</li>`).join("")}</ul></div></div>`;
   box.appendChild(el);
 });
 function showVol(i){[...nav.children].forEach((b,k)=>b.classList.toggle("on",k==i));[...box.children].forEach((e,k)=>e.classList.toggle("on",k==i));}
