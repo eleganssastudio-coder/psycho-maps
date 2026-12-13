@@ -268,26 +268,53 @@ footer .wrap{display:flex;justify-content:space-between;align-items:baseline;gap
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.deck,.stack .blob,.row,.vol.on .thumbs img{animation:none}.row{flex-wrap:wrap;width:auto;justify-content:center}.row img[aria-hidden]{display:none}}
 </style>
 <style id="theme-2027">
-/* Пробна палитра: Pantone 2027 – Aqua Splash, горчица, нейви, маслинено, топло сиво */
-:root{--wine:#22406F;--wine-d:#172C4F;--deep:#172C4F;--berry:#2D5A8A;--paper:#F8F6F1;--paper2:#EFEBE4;--line:#E2DCD1;--aqua:#84CFD2;--mustard:#E6B325;--olive:#8C8139}
-.btn{box-shadow:0 10px 24px -10px rgba(34,64,111,.6)}
-.stack .blob{background:var(--aqua);opacity:.55}
-.hero h1 em{color:var(--wine)}
-.mantra span{color:var(--olive)}
-.chip b{color:var(--olive)}
-.opt.best{background:linear-gradient(160deg,#fff 0%,#E3F4F4 100%)}
-.opt .tag,.o.bundle .badge{background:var(--mustard);color:var(--wine-d)}
-.price .save{background:#FBE8AE}
-.o.sel{background:#EEF8F8}
-.deck-dots span.on{background:var(--mustard)}
-.peek{background:radial-gradient(60% 50% at 15% 0%,rgba(132,207,210,.28),transparent 70%),radial-gradient(50% 60% at 95% 10%,rgba(230,179,37,.18),transparent 70%),linear-gradient(160deg,#172C4F 0%,#1F3B66 55%,#2D5A8A 100%)}
-.peek .fade.l{background:linear-gradient(90deg,#1C355D,transparent)}
-.peek .fade.r{background:linear-gradient(-90deg,#26497A,transparent)}
-.who{background:radial-gradient(45% 60% at 100% 0%,rgba(132,207,210,.3),transparent 70%),radial-gradient(40% 50% at 0% 100%,rgba(230,179,37,.16),transparent 70%),linear-gradient(135deg,#172C4F 0%,#1F3B66 50%,#2D5A8A 100%)}
-.peek .eyebrow,.who .eyebrow{color:var(--mustard)}
-.who-card .n{color:var(--aqua)}
-.vol li:before{background:var(--olive)}
-.feat li i{background:#D7EFEF;color:var(--wine)}
+/* Пробна палитра: Pantone 2027 – ярки и наситени: Aqua Splash, слънчево жълто, нейви за текст */
+:root{--aqua:#2EC4C9;--aqua-l:#DDF6F6;--sun:#FFC72C;--sun-l:#FFF1C4;--navy:#14376B;--teal:#0B8F95;
+  --wine:#14376B;--wine-d:#0E2A55;--paper:#FFFDF8;--paper2:#E6F8F8;--line:#E3E6E1}
+/* бутони: жълто с нейви текст – най-силният контраст за окото */
+.btn{background:var(--sun);color:var(--navy);box-shadow:0 12px 26px -10px rgba(255,170,0,.75)}
+.btn:hover{background:#FFB800;color:var(--navy)}
+nav .links a.btn{color:var(--navy)}
+.btn.ghost{background:#fff;color:var(--navy);border-color:var(--navy);box-shadow:none}
+.btn.ghost:hover{background:var(--aqua);border-color:var(--aqua);color:var(--navy)}
+.order .btn.off{background:#E4E1D8;color:#8A8577}
+/* акценти в текста */
+.eyebrow{color:var(--teal)}
+.hero h1 em{color:var(--aqua);-webkit-text-stroke:0}
+.mantra span,.chip b{color:var(--teal)}
+.stack .blob{background:var(--sun);opacity:.85}
+.deck-dots span.on{background:var(--aqua)}
+.deck-cap b{color:var(--teal)}
+/* секция с картите: наситен тюркоаз */
+.peek{color:var(--navy);background:radial-gradient(50% 60% at 100% 0%,rgba(255,255,255,.35),transparent 70%),linear-gradient(160deg,#22BEC4 0%,#3FCDD2 100%)}
+.peek h2{color:var(--navy)}
+.peek .eyebrow{color:var(--navy);opacity:.75}
+.peek .head p{color:#0E3A55}
+.peek .fade.l{background:linear-gradient(90deg,#2AC2C7,transparent)}
+.peek .fade.r{background:linear-gradient(-90deg,#3BCBD0,transparent)}
+.row img{box-shadow:0 22px 40px -18px rgba(14,42,85,.55)}
+/* „За кого е“: слънчево жълто */
+.who{color:var(--navy);background:radial-gradient(50% 70% at 0% 0%,rgba(255,255,255,.35),transparent 70%),linear-gradient(135deg,#FFD23F 0%,#FFC72C 60%,#FFB703 100%)}
+.who h2,.who-card h3{color:var(--navy)}
+.who .eyebrow{color:var(--navy);opacity:.7}
+.who-card{background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.8)}
+.who-card:hover{background:#fff}
+.who-card .n{color:var(--teal)}
+.who-card p{color:#2A4365}
+/* пакет и поръчка */
+.opt.best{background:linear-gradient(160deg,#fff 0%,var(--aqua-l) 100%);border-color:var(--aqua);border-width:3px}
+.opt .tag,.o.bundle .badge{background:var(--sun);color:var(--navy)}
+.price .save{background:var(--sun-l)}
+.price .old{text-decoration-color:#E5484D}
+.o.sel{background:var(--aqua-l);border-color:var(--aqua)}
+.o input{accent-color:var(--aqua)}
+.o.bundle{border-color:var(--aqua)}
+.vol-nav button.on{background:var(--aqua);border-color:var(--aqua);color:var(--navy)}
+.vol li:before{background:var(--aqua);opacity:1}
+.feat li i{background:var(--sun);color:var(--navy)}
+.pain .q{color:var(--navy)}
+summary:after{color:var(--aqua)}
+.mcta .btn{box-shadow:0 10px 30px -6px rgba(255,170,0,.8)}
 </style>
 </head>
 <body>
