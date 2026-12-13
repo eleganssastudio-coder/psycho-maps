@@ -399,7 +399,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       </div>
       <button class="btn off" type="submit" id="payBtn" aria-disabled="true">Попълни данните, за да продължиш</button>
       <div class="err send" id="sendErr">Не успяхме да запишем поръчката ти. Провери интернет връзката и опитай отново.</div>
-      <div class="notice" id="notice">Онлайн плащането ще бъде активирано съвсем скоро. Благодарим за търпението!</div>
+      <div class="notice" id="notice">Записахме данните ти. Онлайн плащането ще бъде активирано съвсем скоро и ще се свържем с теб на посочения имейл.</div>
       <div class="trust"><span>🔒 Сигурно плащане чрез myPOS</span><span>📩 Доставка на имейл</span><span>📄 PDF формат</span></div>
     </form>
   </div>
@@ -559,10 +559,10 @@ document.getElementById("orderForm").addEventListener("submit",async e=>{
   const lead={name:nm.value.trim(),email:em.value.trim(),item:o.name,price:o.price,newsletter:$("news").checked,consent:true,date:new Date().toLocaleString("bg-BG")};
   const link=PAYMENT_LINKS[id],b=$("payBtn");
   $("sendErr").style.display="none";$("notice").style.display="none";
-  if(!link){$("notice").style.display="block";return;}
   sending=true;b.classList.add("busy");b.textContent="Записваме поръчката…";
   const saved=await saveLead(lead);
-  if(saved){window.location.href=link;return;}
+  if(saved&&link){window.location.href=link;return;}
+  if(saved){sending=false;b.classList.remove("busy");syncBtn();$("notice").style.display="block";return;}
   sending=false;b.classList.remove("busy");syncBtn();$("sendErr").style.display="block";
 });
 
