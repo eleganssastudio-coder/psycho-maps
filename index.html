@@ -59,15 +59,51 @@ nav .btn{padding:10px 20px;font-size:14px}
 .chip b{color:var(--wine)}
 .mantra{margin-top:30px;font-family:"Playfair Display",serif;font-style:italic;font-size:22px;color:var(--ink2)}
 .mantra span{color:var(--wine)}
-.stack{position:relative;height:560px}
-.stack img{position:absolute;width:62%;border-radius:10px;box-shadow:var(--shadow);border:1px solid var(--line);background:#fff;transition:transform .4s}
-.stack img:nth-child(2){left:2%;top:40px;transform:rotate(-8deg)}
-.stack img:nth-child(3){right:0;top:20px;transform:rotate(7deg)}
-.stack img:nth-child(4){left:19%;top:0;transform:rotate(-1deg);z-index:2}
-.stack:hover img:nth-child(2){transform:rotate(-12deg) translateX(-14px)}
-.stack:hover img:nth-child(3){transform:rotate(11deg) translateX(14px)}
-.stack .blob{width:520px;height:520px;background:var(--pink);opacity:.55;left:5%;top:10px}
-@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.stack{height:440px;max-width:480px;margin:0 auto;width:100%}}
+.stack{position:relative;height:620px;perspective:1400px}
+.stack .blob{width:560px;height:560px;background:var(--pink);opacity:.55;left:4%;top:20px;animation:morph 14s ease-in-out infinite}
+.deck{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .25s ease-out;animation:float 6s ease-in-out infinite}
+.deck img{position:absolute;left:50%;top:50%;width:min(68%,380px);border-radius:12px;box-shadow:0 30px 60px -24px rgba(31,34,48,.45);border:1px solid var(--line);background:#fff;
+  transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .9s,filter .9s;will-change:transform;cursor:zoom-in}
+.deck img[data-p="0"]{transform:translate(-50%,-50%) rotate(-2deg) scale(1);z-index:5}
+.deck img[data-p="1"]{transform:translate(-18%,-52%) rotate(8deg) scale(.9);z-index:4;filter:brightness(.97)}
+.deck img[data-p="2"]{transform:translate(-82%,-48%) rotate(-11deg) scale(.86);z-index:3;filter:brightness(.95)}
+.deck img[data-p="3"]{transform:translate(-30%,-44%) rotate(15deg) scale(.78);z-index:2;opacity:.85}
+.deck img[data-p="4"]{transform:translate(-70%,-56%) rotate(-17deg) scale(.74);z-index:1;opacity:.75}
+.deck img[data-p="out"]{transform:translate(40%,-60%) rotate(28deg) scale(.95);z-index:6;opacity:0}
+.deck-dots{position:absolute;left:0;right:0;bottom:-6px;display:flex;justify-content:center;gap:8px;z-index:7}
+.deck-dots span{width:8px;height:8px;border-radius:50%;background:var(--line);transition:all .4s}
+.deck-dots span.on{width:26px;border-radius:5px;background:var(--wine)}
+.deck-cap{position:absolute;right:0;top:6px;z-index:7;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;box-shadow:0 8px 20px -12px rgba(0,0,0,.3);transition:opacity .4s}
+.deck-cap b{color:var(--wine)}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -14px}}
+@keyframes morph{0%,100%{border-radius:58% 42% 55% 45%/50% 60% 40% 50%;transform:rotate(0)}50%{border-radius:42% 58% 45% 55%/60% 40% 60% 40%;transform:rotate(12deg) scale(1.05)}}
+
+/* MARQUEE */
+.peek{padding:70px 0 80px;overflow:hidden;background:var(--ink);color:#fff;position:relative}
+.peek .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:38px}
+.peek h2{color:#fff;margin:0}
+.peek .eyebrow{color:var(--pink)}
+.peek .head p{color:#C9C4BC;max-width:420px}
+.row{display:flex;gap:22px;width:max-content;padding:12px 0;animation:slide 70s linear infinite}
+.row.rev{animation-direction:reverse;animation-duration:85s}
+.peek:hover .row{animation-play-state:paused}
+.row img{height:clamp(260px,30vw,380px);width:auto;border-radius:10px;background:#fff;cursor:zoom-in;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;box-shadow:0 18px 40px -20px rgba(0,0,0,.6)}
+.row img:nth-child(odd){transform:rotate(-1.5deg)}
+.row img:nth-child(even){transform:rotate(1.5deg)}
+.row img:hover{transform:scale(1.07) rotate(0);box-shadow:0 30px 60px -20px rgba(0,0,0,.8);position:relative;z-index:2}
+@keyframes slide{to{transform:translateX(-50%)}}
+.rows{position:relative}
+.peek .fade{position:absolute;top:0;bottom:0;width:120px;z-index:3;pointer-events:none}
+.peek .fade.l{left:0;background:linear-gradient(90deg,var(--ink),transparent)}
+.peek .fade.r{right:0;background:linear-gradient(-90deg,var(--ink),transparent)}
+.thumbs img{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.thumbs img:hover{transform:translateY(-6px) rotate(-1.5deg) scale(1.03);box-shadow:0 26px 50px -20px rgba(31,34,48,.55)}
+.vol.on .thumbs img{animation:pop .7s cubic-bezier(.2,.8,.2,1) both}
+.vol.on .thumbs img:nth-child(2){animation-delay:.08s}.vol.on .thumbs img:nth-child(3){animation-delay:.16s}
+@keyframes pop{from{opacity:0;transform:translateY(24px) rotate(3deg) scale(.95)}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.stack{height:520px;max-width:520px;margin:0 auto;width:100%}.stack .blob{width:420px;height:420px}}
+@media(max-width:900px){.hero{padding-top:28px}.stack{order:-1}}
+@media(max-width:520px){.stack{height:400px}.deck-cap{right:auto;left:50%;transform:translateX(-50%);white-space:nowrap;top:0}.deck img{width:72%}.peek .fade{width:40px}}
 
 /* PROBLEM */
 .problem{background:var(--paper2)}
@@ -214,7 +250,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 }
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
 .reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.deck,.stack .blob,.row,.vol.on .thumbs img{animation:none}.row{flex-wrap:wrap;width:auto;justify-content:center}.row img[aria-hidden]{display:none}}
 </style>
 </head>
 <body>
@@ -250,14 +286,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       </div>
       <p class="mantra">Виж. Разбери. <span>Свържи.</span> Запомни.</p>
     </div>
-    <div class="stack reveal" aria-hidden="true">
+    <div class="stack reveal" id="stack">
       <div class="blob"></div>
-      <img src="img/card9.webp" alt="">
-      <img src="img/card20.webp" alt="">
-      <img src="img/card5.webp" alt="Примерна карта: Автобиографична памет">
+      <div class="deck" id="deck"></div>
+      <div class="deck-cap" id="deckCap"></div>
+      <div class="deck-dots" id="deckDots"></div>
     </div>
   </div>
 </header>
+
+<!-- PEEK -->
+<section class="peek" aria-label="Примерни карти">
+  <div class="wrap head">
+    <div><div class="eyebrow">Надникни вътре</div><h2>Ето как изглеждат картите.</h2></div>
+    <p>Схеми, сравнения, примери и въпроси за самопроверка — по 3 примерни карти от всеки том. Кликни върху карта, за да я разгледаш.</p>
+  </div>
+  <div class="rows">
+    <div class="fade l"></div><div class="fade r"></div>
+    <div class="row" id="row1"></div>
+    <div class="row rev" id="row2"></div>
+  </div>
+</section>
 
 <!-- PROBLEM -->
 <section class="problem" id="problem">
@@ -566,9 +615,48 @@ document.getElementById("orderForm").addEventListener("submit",async e=>{
   sending=false;b.classList.remove("busy");syncBtn();$("sendErr").style.display="block";
 });
 
+/* Hero deck */
+{
+  const deckCards=[5,9,13,16,20,1,11,4];
+  const deck=$("deck"),dots=$("deckDots"),cap=$("deckCap");
+  const volOf=n=>VOLS[Math.floor((n-1)/3)];
+  deck.innerHTML=deckCards.map((n,i)=>`<img src="img/card${n}.webp" alt="Примерна карта от Том ${volOf(n).n}" data-p="${i<5?i:4}" style="${i<5?"":"opacity:0"}">`).join("");
+  dots.innerHTML=deckCards.map(()=>"<span></span>").join("");
+  let order=deckCards.map((_,i)=>i),cur=0;
+  const imgs=[...deck.children];
+  function lay(){
+    order.forEach((k,pos)=>{const im=imgs[k];im.dataset.p=pos<5?pos:4;im.style.opacity=pos<5?"":"0";});
+    [...dots.children].forEach((d,i)=>d.classList.toggle("on",i===order[0]));
+    const v=volOf(deckCards[order[0]]);cap.innerHTML=`Том ${v.n} · <b>${v.t}</b>`;
+  }
+  function next(){
+    const front=imgs[order[0]];front.dataset.p="out";
+    setTimeout(()=>{order.push(order.shift());lay();},450);
+  }
+  lay();
+  const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  let timer=still?null:setInterval(next,3200);
+  const st=$("stack");
+  st.addEventListener("mouseenter",()=>{clearInterval(timer);timer=null});
+  st.addEventListener("mouseleave",()=>{if(!still&&!timer)timer=setInterval(next,3200);deck.style.transform=""});
+  st.addEventListener("mousemove",e=>{if(still)return;const r=st.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    deck.style.transform=`rotateY(${x*14}deg) rotateX(${-y*10}deg)`;});
+  deck.addEventListener("click",e=>{if(e.target.tagName==="IMG"){if(e.target.dataset.p!=="0"){/* bring to front */const k=imgs.indexOf(e.target);while(order[0]!==k)order.push(order.shift());lay();}else openLb(e.target.src);}});
+}
+
+/* Marquee rows */
+{
+  const a=[1,4,7,10,13,16,19,2,5,8,11],b=[14,17,20,3,6,9,12,15,18,21];
+  const html=(l,hide)=>l.map(n=>`<img src="img/card${n}.webp" alt="Примерна карта" loading="lazy"${hide?' aria-hidden="true"':""}>`).join("");
+  $("row1").innerHTML=html(a)+html(a,1);
+  $("row2").innerHTML=html(b)+html(b,1);
+}
+
 /* Lightbox */
 const lb=document.getElementById("lb");
-document.addEventListener("click",e=>{if(e.target.matches(".thumbs img")){lb.querySelector("img").src=e.target.src;lb.classList.add("on")}});
+function openLb(src){lb.querySelector("img").src=src;lb.classList.add("on")}
+document.addEventListener("click",e=>{if(e.target.matches(".thumbs img,.row img"))openLb(e.target.src)});
 lb.addEventListener("click",()=>lb.classList.remove("on"));
 document.addEventListener("keydown",e=>{if(e.key==="Escape")lb.classList.remove("on")});
 
