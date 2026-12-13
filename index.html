@@ -243,7 +243,11 @@ details[open] summary:after{transform:rotate(45deg)}
 details p{margin-top:12px;color:var(--ink2)}
 
 footer{padding:48px 0;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px 40px;flex-wrap:wrap}
+.fbrand{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.fbrand .logo{font-size:22px}.fbrand .logo img{height:32px;margin-top:4px}
+.fbrand .sep{width:1px;height:28px;background:var(--line)}
+@media(max-width:700px){footer{padding-bottom:96px}footer .wrap{flex-direction:column;align-items:flex-start}.fbrand .sep{display:none}.fbrand{gap:6px 16px}}
 
 /* LIGHTBOX */
 .lb{position:fixed;inset:0;background:rgba(20,20,28,.86);display:none;place-items:center;z-index:100;padding:24px;cursor:zoom-out}
@@ -482,7 +486,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <footer>
   <div class="wrap">
-    <div><b class="logo" style="font-size:20px;vertical-align:middle"><img src="img/logo-icon.svg" alt="" style="height:28px">Psytoria</b> · PSYCHO MAPS – визуална енциклопедия на психологията</div>
+    <div class="fbrand"><span class="logo"><img src="img/logo-icon.svg" alt="">Psytoria</span><span class="sep"></span><span>PSYCHO MAPS – визуална енциклопедия на психологията</span></div>
     <div>© <span id="yr"></span> Psytoria. Всички права запазени.</div>
   </div>
 </footer>
