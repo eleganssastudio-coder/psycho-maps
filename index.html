@@ -230,6 +230,21 @@ input[type=email]:focus,input[type=text]:focus{outline:none;border-color:var(--w
 .order .btn.busy{opacity:.7;cursor:wait}
 .err.send{text-align:center}
 .err{color:#B3261E;font-size:14px;margin-top:8px;display:none}
+.pays .o .pi{font-size:24px;flex:0 0 auto}
+.bankbox{display:none;margin-top:8px;padding:22px 24px;border-radius:16px;background:#fff;border:2px solid var(--aqua,#2EC4C9);box-shadow:0 10px 30px rgba(20,55,107,.08)}
+.bankbox .bb-h{font-family:"Playfair Display",serif;font-size:22px;font-weight:700;margin-bottom:8px}
+.bankbox p{font-size:14.5px;color:var(--ink2);margin:0 0 14px;line-height:1.5}
+.bankbox dl{margin:0;display:grid;gap:2px}
+.bankbox dl>div{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.bankbox dt{flex:0 0 96px;font-size:13px;color:var(--muted);font-weight:600}
+.bankbox dd{margin:0;flex:1;display:flex;align-items:center;gap:10px;justify-content:space-between;font-weight:700;word-break:break-all;min-width:0}
+.bankbox .ref dd span{background:var(--sun-l,#FFF1C4);padding:3px 9px;border-radius:8px;letter-spacing:.04em}
+.bankbox .cp{flex:0 0 auto;font:600 12.5px Manrope,sans-serif;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer;color:var(--ink)}
+.bankbox .cp:hover{border-color:var(--aqua,#2EC4C9)}.bankbox .cp.ok{background:var(--aqua,#2EC4C9);border-color:var(--aqua,#2EC4C9);color:#fff}
+.bankbox dd span{white-space:nowrap}
+@media(max-width:600px){.bankbox dd{flex-wrap:wrap}}
+.bankbox .bb-n{margin:14px 0 0;font-size:13.5px}
+@media(max-width:600px){.bankbox{padding:18px}.bankbox dt{flex-basis:100%}}
 .notice{display:none;margin-top:14px;font-size:14px;background:var(--yellow);padding:12px 16px;border-radius:12px}
 .trust{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:18px;font-size:13px;color:var(--muted)}
 
@@ -507,6 +522,12 @@ summary:after{color:var(--aqua)}
       <div class="err" id="gdprErr">Нужно е съгласието ти, за да изпратим файловете.</div>
       <label class="chk"><input type="checkbox" id="news"><span>Искам да получавам новини за нови томове и отстъпки. Мога да се отпиша по всяко време.</span></label>
 
+      <div class="step" style="margin-top:30px"><i>3</i>Начин на плащане</div>
+      <div class="opts pays" id="pays" role="radiogroup">
+        <label class="o sel"><input type="radio" name="pay" value="card" checked><span class="t">Карта<small>Visa, Mastercard и други · сигурно плащане чрез myPOS · файловете идват веднага след плащането</small></span><span class="pi">💳</span></label>
+        <label class="o"><input type="radio" name="pay" value="bank"><span class="t">Банков превод<small>Ще видиш банковите данни след като потвърдиш поръчката · файловете идват до 1–2 работни дни след получаване на превода</small></span><span class="pi">🏦</span></label>
+      </div>
+
       <div class="summary">
         <div class="lbl">Избрано:<b id="selName">—</b><div id="saveNote" class="savenote"></div><div id="upsell" class="upsell"></div></div>
         <div class="tot" id="selPrice">—</div>
@@ -514,7 +535,20 @@ summary:after{color:var(--aqua)}
       <button class="btn off" type="submit" id="payBtn" aria-disabled="true">Попълни данните, за да продължиш</button>
       <div class="err send" id="sendErr">Не успяхме да запишем поръчката ти. Провери интернет връзката и опитай отново.</div>
       <div class="notice" id="notice">Записахме данните ти. Онлайн плащането ще бъде активирано съвсем скоро и ще се свържем с теб на посочения имейл.</div>
-      <div class="trust"><span>🔒 Сигурно плащане чрез myPOS</span><span>📩 Доставка на имейл</span><span>📄 PDF формат</span></div>
+      <div class="bankbox" id="bankBox" role="status" aria-live="polite">
+        <div class="bb-h">✓ Поръчката ти е записана</div>
+        <p>Преведи сумата по сметката по-долу. <b>Задължително напиши номера на поръчката в основанието</b>, за да свържем превода с теб.</p>
+        <dl>
+          <div><dt>Получател</dt><dd><span id="bkHolder"></span></dd></div>
+          <div><dt>IBAN</dt><dd><span id="bkIban"></span><button type="button" class="cp" data-cp="bkIban">Копирай</button></dd></div>
+          <div><dt>BIC</dt><dd><span id="bkBic"></span><button type="button" class="cp" data-cp="bkBic">Копирай</button></dd></div>
+          <div><dt>Банка</dt><dd><span id="bkBank"></span></dd></div>
+          <div><dt>Сума</dt><dd><span id="bkSum"></span><button type="button" class="cp" data-cp="bkSum">Копирай</button></dd></div>
+          <div class="ref"><dt>Основание</dt><dd><span id="bkRef"></span><button type="button" class="cp" data-cp="bkRef">Копирай</button></dd></div>
+        </dl>
+        <p class="bb-n">Направи си снимка на екрана или запиши данните — няма да ги получиш по имейл. Файловете ще пристигнат на <b id="bkMail"></b> до 1–2 работни дни след като получим превода.</p>
+      </div>
+      <div class="trust"><span>🔒 Карта чрез myPOS или банков превод</span><span>📩 Доставка на имейл</span><span>📄 PDF формат</span></div>
     </form>
   </div>
 </section>
@@ -555,6 +589,8 @@ const PAYMENT_LINKS = {
   v6: "https://mypos.com/vmp/btn/B7EVWKXRDY367",
   v7: "https://mypos.com/vmp/btn/B36REM8644M68"
 };
+/* Данни за банков превод */
+const BANK = { holder: "Елеганса ЕООД", iban: "BG17INTF40012092397597", bic: "INTFBGSF", bank: "iCard AD" };
 /* Formspree адрес, напр. "https://formspree.io/f/abcdwxyz". Без него плащането не се отваря. */
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/mnpvdzqr";
 /* Изпраща данните. Връща true само ако Formspree ги е записал успешно. */
@@ -562,8 +598,8 @@ async function saveLead(lead){
   if(!FORMSPREE_ENDPOINT) return false;
   try{
     const r=await fetch(FORMSPREE_ENDPOINT,{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/json"},
-      body:JSON.stringify({"Име":lead.name,email:lead.email,"Продукт":lead.item,"Цена":lead.price.toFixed(2)+" €",
-        "Бюлетин":lead.newsletter?"Да":"Не","Съгласие GDPR":"Да","Дата":lead.date,_subject:"PSYCHO MAPS: "+lead.item+" – "+lead.name})});
+      body:JSON.stringify({"Номер на поръчка":lead.ref,"Плащане":lead.pay==="bank"?"Банков превод":"Карта (myPOS)","Име":lead.name,email:lead.email,"Продукт":lead.item,"Цена":lead.price.toFixed(2)+" €",
+        "Бюлетин":lead.newsletter?"Да":"Не","Съгласие GDPR":"Да","Дата":lead.date,_subject:"PSYCHO MAPS "+lead.ref+" ("+(lead.pay==="bank"?"превод":"карта")+"): "+lead.item+" – "+lead.name})});
     return r.ok;
   }catch(e){return false;}
 }
@@ -660,8 +696,17 @@ const validEmail=()=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($("email").value.trim(
 function syncBtn(){
   const ok=validName()&&validEmail()&&$("gdpr").checked,b=$("payBtn");
   b.classList.toggle("off",!ok);b.setAttribute("aria-disabled",String(!ok));
-  b.textContent=ok?"Продължи към плащане →":"Попълни данните, за да продължиш";
+  b.textContent=!ok?"Попълни данните, за да продължиш":payMethod()==="bank"?"Потвърди и виж данните за превод →":"Продължи към плащане →";
 }
+const payMethod=()=>document.querySelector('input[name="pay"]:checked').value;
+$("pays").addEventListener("change",()=>{[...$("pays").children].forEach(l=>l.classList.toggle("sel",l.querySelector("input").checked));syncBtn();});
+const REF_CODE={bundle:"SET",v1:"T1",v2:"T2",v3:"T3",v4:"T4",v5:"T5",v6:"T6",v7:"T7"};
+const makeRef=id=>"PM-"+REF_CODE[id]+"-"+String(Math.floor(1000+Math.random()*9000));
+document.querySelectorAll(".bankbox .cp").forEach(btn=>btn.addEventListener("click",async()=>{
+  const el=$(btn.dataset.cp),t=el.dataset.raw||el.textContent;
+  try{await navigator.clipboard.writeText(t);}catch(e){const r=document.createRange();r.selectNodeContents($(btn.dataset.cp));const sl=getSelection();sl.removeAllRanges();sl.addRange(r);try{document.execCommand("copy")}catch(_){}}
+  btn.textContent="Копирано ✓";btn.classList.add("ok");setTimeout(()=>{btn.textContent="Копирай";btn.classList.remove("ok")},1600);
+}));
 ["name","email","gdpr"].forEach(x=>{$(x).addEventListener("input",syncBtn);$(x).addEventListener("change",syncBtn)});
 syncBtn();
 let sending=false;
@@ -677,11 +722,19 @@ document.getElementById("orderForm").addEventListener("submit",async e=>{
   checks.forEach(([el,er,ok])=>{$(er).style.display=ok?"none":"block";if(!ok&&!first)first=el;});
   if(first){first.focus();return;}
   const id=opts.querySelector("input:checked").value,o=OPTIONS.find(x=>x.id===id);
-  const lead={name:nm.value.trim(),email:em.value.trim(),item:o.name,price:o.price,newsletter:$("news").checked,consent:true,date:new Date().toLocaleString("bg-BG")};
+  const pay=payMethod(),ref=makeRef(id);
+  const lead={ref,pay,name:nm.value.trim(),email:em.value.trim(),item:o.name,price:o.price,newsletter:$("news").checked,consent:true,date:new Date().toLocaleString("bg-BG")};
   const link=PAYMENT_LINKS[id],b=$("payBtn");
   $("sendErr").style.display="none";$("notice").style.display="none";
   sending=true;b.classList.add("busy");b.textContent="Записваме поръчката…";
   const saved=await saveLead(lead);
+  if(saved&&pay==="bank"){
+    $("bkHolder").textContent=BANK.holder;$("bkIban").textContent=BANK.iban.replace(/(.{4})/g,"$1 ").trim();$("bkIban").dataset.raw=BANK.iban;$("bkBic").textContent=BANK.bic;$("bkBank").textContent=BANK.bank;
+    $("bkSum").textContent=eur(o.price);$("bkRef").textContent=ref;$("bkMail").textContent=lead.email;
+    b.style.display="none";$("bankBox").style.display="block";
+    document.querySelectorAll("#orderForm input").forEach(i=>i.disabled=true);
+    $("bankBox").scrollIntoView({behavior:"smooth",block:"center"});return;
+  }
   if(saved&&link){window.location.href=link;return;}
   if(saved){sending=false;b.classList.remove("busy");syncBtn();$("notice").style.display="block";return;}
   sending=false;b.classList.remove("busy");syncBtn();$("sendErr").style.display="block";
