@@ -486,7 +486,7 @@ summary:after{color:var(--aqua)}
         <img class="set" src="img/set-cover.webp" alt="Корица на пълния комплект: 7 тома, 354 учебни карти">
         <h3>Пълен комплект</h3>
         <p>7 тома и 354 карти — от първите понятия и изследователски методи до личността, мозъка и клиничните подходи. Проследи как темите се свързват.</p>
-        <div class="price"><span class="now">19,99 €</span><span class="old">49,99 €</span><span class="save" id="bundleSave"></span></div>
+        <div class="price"><span class="now">19,99 €</span><span class="save" id="bundleSave"></span></div>
         <a class="btn" href="#order" data-pick="bundle">Виж пълния комплект →</a>
       </div>
     </div>
@@ -621,7 +621,7 @@ async function saveLead(lead){
     return r.ok;
   }catch(e){return false;}
 }
-const VOL_PRICE = 6.99, BUNDLE_PRICE = 19.99, BUNDLE_OLD = 49.99;
+const VOL_PRICE = 6.99, BUNDLE_PRICE = 19.99;
 
 const VOLS = [
  {id:"v1",n:"I",t:"Въведение в психологията",c:50,col:"var(--lav)",img:[1,2,3],
@@ -682,7 +682,7 @@ showVol(0);
 
 /* Order options */
 const opts=document.getElementById("opts");
-const OPTIONS=[{id:"bundle",name:`Пълен комплект · 7 тома · ${TOTAL_CARDS} карти`,price:BUNDLE_PRICE,old:BUNDLE_OLD},
+const OPTIONS=[{id:"bundle",name:`Пълен комплект · 7 тома · ${TOTAL_CARDS} карти`,price:BUNDLE_PRICE},
   ...VOLS.map(v=>({id:v.id,name:`Том ${v.n} · ${v.t}`,sub:`${v.c} карти`,price:VOL_PRICE}))];
 OPTIONS.forEach((o,i)=>{
   const l=document.createElement("label");l.className="o"+(o.id==="bundle"?" bundle":"");
