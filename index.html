@@ -429,7 +429,7 @@ summary:after{color:var(--aqua)}
         <li><i>1</i><span><b>Чети на екран</b> — съдържанието и препратките са кликаеми, прескачаш между свързани карти.</span></li>
         <li><i>2</i><span><b>Отвори само темата</b>, която ти трябва за упражнението или изпита.</span></li>
         <li><i>3</i><span><b>Отпечатай</b> избраните карти във формат A4.</span></li>
-        <li><i>4</i><span><b>Получаваш файловете на имейл</b> до 1 работен ден след плащане.</span></li>
+        <li><i>4</i><span><b>Получаваш файловете на email</b> до 1 работен ден след плащане.</span></li>
       </ul>
     </div>
     <div class="modes-box reveal">
@@ -511,7 +511,7 @@ summary:after{color:var(--aqua)}
   <div class="wrap">
     <div class="eyebrow" style="text-align:center">Поръчка</div>
     <h2>Избери какво искаш да получиш</h2>
-    <p class="sub">Избери отделен том или целия комплект. Плащаш с карта или банков превод, а файловете получаваш на имейла си.</p>
+    <p class="sub">Избери отделен том или целия комплект. Плащаш с карта или банков превод, а файловете получаваш на своя email.</p>
     <form class="card" id="orderForm" novalidate>
       <div class="step"><i>1</i>Избери том или пълен комплект</div>
       <div class="opts" id="opts" role="radiogroup"></div>
@@ -524,14 +524,14 @@ summary:after{color:var(--aqua)}
           <div class="err" id="nameErr">Моля, въведи името си.</div>
         </div>
         <div>
-          <label for="email">Имейл за получаване на файловете</label>
+          <label for="email">Email за получаване на файловете</label>
           <input type="email" id="email" name="email" placeholder="ime@primer.bg" autocomplete="email" inputmode="email" required>
-          <div class="err" id="emailErr">Моля, въведи валиден имейл адрес.</div>
+          <div class="err" id="emailErr">Моля, въведи валиден email адрес.</div>
         </div>
       </div>
-      <div class="hint">След плащане ще получиш избраните файлове на този имейл.</div>
+      <div class="hint">След плащане ще получиш избраните файлове на този email.</div>
 
-      <label class="chk"><input type="checkbox" id="gdpr" required><span>Съгласен/на съм личните ми данни (име и имейл) да бъдат обработвани за изпълнение на поръчката и изпращане на файловете, съгласно <a href="privacy.html" target="_blank">Политиката за поверителност</a>. <b>*</b></span></label>
+      <label class="chk"><input type="checkbox" id="gdpr" required><span>Съгласен/на съм личните ми данни (име и email) да бъдат обработвани за изпълнение на поръчката и изпращане на файловете, съгласно <a href="privacy.html" target="_blank">Политиката за поверителност</a>. <b>*</b></span></label>
       <div class="err" id="gdprErr">Нужно е съгласието ти, за да изпратим файловете.</div>
       <label class="chk"><input type="checkbox" id="terms" required><span>Приемам <a href="terms.html" target="_blank">Общите условия</a> и искам файловете да ми бъдат изпратени преди изтичане на 14-дневния срок за отказ. Разбирам, че след като ги получа, губя правото си на отказ. <b>*</b></span></label>
       <div class="err" id="termsErr">Нужно е да приемеш Общите условия, за да продължиш.</div>
@@ -539,7 +539,7 @@ summary:after{color:var(--aqua)}
 
       <div class="step" style="margin-top:30px"><i>3</i>Начин на плащане</div>
       <div class="opts pays" id="pays" role="radiogroup">
-        <label class="o sel"><input type="radio" name="pay" value="card" checked><span class="t">Карта<small>Visa, Mastercard и други · сигурно плащане чрез myPOS · файловете идват на имейла ти до 1 работен ден · в разписката и извлечението плащането се вижда като <b>ЕЛЕГАНСА ЕООД</b></small></span><span class="pi">💳</span></label>
+        <label class="o sel"><input type="radio" name="pay" value="card" checked><span class="t">Карта<small>Visa, Mastercard и други · сигурно плащане чрез myPOS · файловете идват на твоя email до 1 работен ден · в разписката и извлечението плащането се вижда като <b>ЕЛЕГАНСА ЕООД</b></small></span><span class="pi">💳</span></label>
         <label class="o"><input type="radio" name="pay" value="bank"><span class="t">Банков превод<small>Ще видиш банковите данни след като потвърдиш поръчката · файловете идват до 1–2 работни дни след получаване на превода</small></span><span class="pi">🏦</span></label>
       </div>
 
@@ -549,7 +549,7 @@ summary:after{color:var(--aqua)}
       </div>
       <button class="btn off" type="submit" id="payBtn" aria-disabled="true">Попълни данните, за да продължиш</button>
       <div class="err send" id="sendErr">Не успяхме да запишем поръчката ти. Провери интернет връзката и опитай отново.</div>
-      <div class="notice" id="notice">Записахме данните ти. Онлайн плащането ще бъде активирано съвсем скоро и ще се свържем с теб на посочения имейл.</div>
+      <div class="notice" id="notice">Записахме данните ти. Онлайн плащането ще бъде активирано съвсем скоро и ще се свържем с теб на посочения email.</div>
       <div class="bankbox" id="bankBox" role="status" aria-live="polite">
         <div class="bb-h">✓ Поръчката ти е записана</div>
         <p>Преведи сумата по сметката по-долу. <b>Задължително напиши номера на поръчката в основанието</b> — същия, който видя при попълването — за да свържем превода с теб.</p>
@@ -561,9 +561,9 @@ summary:after{color:var(--aqua)}
           <div><dt>Сума</dt><dd><span id="bkSum"></span><button type="button" class="cp" data-cp="bkSum">Копирай</button></dd></div>
           <div class="ref"><dt>Основание за плащане</dt><dd><span id="bkRef"></span><button type="button" class="cp" data-cp="bkRef">Копирай</button></dd></div>
         </dl>
-        <p class="bb-n">Направи си снимка на екрана или запиши данните — няма да ги получиш по имейл. Файловете ще пристигнат на <b id="bkMail"></b> до 1–2 работни дни след като получим превода. Въпроси: <b><a href="tel:+359882872595">+359 88 287 2595</a></b> (обаждане, Viber, WhatsApp) или <a href="mailto:vqramihova04@gmail.com?subject=PSYCHO%20MAPS%20%E2%80%93%20%D0%B2%D1%8A%D0%BF%D1%80%D0%BE%D1%81%20%D0%B7%D0%B0%20%D0%BF%D0%BE%D1%80%D1%8A%D1%87%D0%BA%D0%B0">пиши ни по email</a>.</p>
+        <p class="bb-n">Направи си снимка на екрана или запиши данните — няма да ги получиш по email. Файловете ще пристигнат на <b id="bkMail"></b> до 1–2 работни дни след като получим превода. Въпроси: <b><a href="tel:+359882872595">+359 88 287 2595</a></b> (обаждане, Viber, WhatsApp) или <a href="mailto:vqramihova04@gmail.com?subject=PSYCHO%20MAPS%20%E2%80%93%20%D0%B2%D1%8A%D0%BF%D1%80%D0%BE%D1%81%20%D0%B7%D0%B0%20%D0%BF%D0%BE%D1%80%D1%8A%D1%87%D0%BA%D0%B0">пиши ни по email</a>.</p>
       </div>
-      <div class="trust"><span>🔒 Карта чрез myPOS или банков превод</span><span>📩 Доставка на имейл</span><span>📄 PDF формат</span></div>
+      <div class="trust"><span>🔒 Карта чрез myPOS или банков превод</span><span>📩 Доставка на email</span><span>📄 PDF формат</span></div>
       <div class="help">Проблем с поръчката, плащането или файловете? Свържи се с нас и кажи номера на поръчката си:<div class="contacts"><a class="ct tel" href="tel:+359882872595">📞 +359 88 287 2595</a><a class="ct vb" href="viber://chat?number=%2B359882872595">Viber</a><a class="ct wa" href="https://wa.me/359882872595?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D0%B5%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BC%D0%B0%D0%BC%20%D0%B2%D1%8A%D0%BF%D1%80%D0%BE%D1%81%20%D0%B7%D0%B0%20PSYCHO%20MAPS." target="_blank" rel="noopener">WhatsApp</a><a class="ct ml" href="mailto:vqramihova04@gmail.com?subject=PSYCHO%20MAPS%20%E2%80%93%20%D0%B2%D1%8A%D0%BF%D1%80%D0%BE%D1%81%20%D0%B7%D0%B0%20%D0%BF%D0%BE%D1%80%D1%8A%D1%87%D0%BA%D0%B0">✉️ Изпрати email</a></div></div>
     </form>
   </div>
@@ -575,7 +575,7 @@ summary:after{color:var(--aqua)}
     <h2 style="text-align:center">Често задавани въпроси</h2>
     <div class="faq-list">
       <details><summary>В какъв формат са картите?</summary><p>Всеки том е един общ PDF файл с активно съдържание и връзки между картите. Можеш да го четеш на компютър, таблет или телефон, или да отпечаташ избрани карти във формат A4.</p></details>
-      <details><summary>Кога ще получа файловете?</summary><p>Ще ги получиш на имейла, който си посочил във формата за поръчка: при плащане с карта — след успешното плащане, при банков превод — до 1–2 работни дни след като получим превода.</p></details>
+      <details><summary>Кога ще получа файловете?</summary><p>Ще ги получиш на email адреса, който си посочил във формата за поръчка: при плащане с карта — след успешното плащане, при банков превод — до 1–2 работни дни след като получим превода.</p></details>
       <details><summary>Какво да направя, ако има проблем с поръчката или плащането?</summary><p>Обади се или пиши в Viber / WhatsApp на <a href="tel:+359882872595">+359 88 287 2595</a>, или <a href="mailto:vqramihova04@gmail.com?subject=PSYCHO%20MAPS%20%E2%80%93%20%D0%B2%D1%8A%D0%BF%D1%80%D0%BE%D1%81%20%D0%B7%D0%B0%20%D0%BF%D0%BE%D1%80%D1%8A%D1%87%D0%BA%D0%B0">ни пиши по email</a>, и кажи номера на поръчката си — той се показва във формата при поръчване (например PM-T4-MI-1612). С него ще намерим поръчката ти веднага.</p></details>
       <details><summary>Мога ли първо да купя един том, а после останалите?</summary><p>Да. Но ако мислиш, че ще ти трябват повече от два-три тома, пълният комплект излиза по-изгодно от отделните покупки.</p></details>
       <details><summary>Подходящо ли е, ако тепърва започвам с психологията?</summary><p>Да — започни с Том I · Въведение в психологията. Той подрежда основните понятия, перспективи и изследователски методи, на които стъпват останалите томове.</p></details>
