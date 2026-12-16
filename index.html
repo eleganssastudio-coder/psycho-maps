@@ -247,6 +247,9 @@ input[type=email]:focus,input[type=text]:focus{outline:none;border-color:var(--w
 @media(max-width:600px){.bankbox{padding:18px}.bankbox dt{flex-basis:100%}}
 .refline{margin-top:10px;font-size:13.5px;color:var(--ink2)}.refline span{font-weight:800;color:var(--ink);background:var(--sun-l,#FFF1C4);padding:2px 8px;border-radius:7px;letter-spacing:.04em;white-space:nowrap}
 .refhint{display:none;margin-top:8px;font-size:13.5px;font-weight:600;color:var(--ink)}.summary .lbl .refhint b{display:inline;font-size:inherit;color:var(--navy,#14376B)}.refline.bank .refhint{display:block}
+.help{margin-top:16px;text-align:center;font-size:14px;color:var(--ink2);padding:12px 14px;border-radius:12px;background:var(--paper2)}
+.help a,.bankbox a,footer a[href^="tel"],details a[href^="tel"]{color:var(--navy,#14376B);font-weight:700;text-decoration:none;white-space:nowrap}
+.help a:hover,.bankbox a:hover,footer a[href^="tel"]:hover{text-decoration:underline}
 .notice{display:none;margin-top:14px;font-size:14px;background:var(--yellow);padding:12px 16px;border-radius:12px}
 .trust{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:18px;font-size:13px;color:var(--muted)}
 
@@ -548,9 +551,10 @@ summary:after{color:var(--aqua)}
           <div><dt>Сума</dt><dd><span id="bkSum"></span><button type="button" class="cp" data-cp="bkSum">Копирай</button></dd></div>
           <div class="ref"><dt>Основание за плащане</dt><dd><span id="bkRef"></span><button type="button" class="cp" data-cp="bkRef">Копирай</button></dd></div>
         </dl>
-        <p class="bb-n">Направи си снимка на екрана или запиши данните — няма да ги получиш по имейл. Файловете ще пристигнат на <b id="bkMail"></b> до 1–2 работни дни след като получим превода.</p>
+        <p class="bb-n">Направи си снимка на екрана или запиши данните — няма да ги получиш по имейл. Файловете ще пристигнат на <b id="bkMail"></b> до 1–2 работни дни след като получим превода. Въпроси: <b><a href="tel:+359882872595">+359 88 287 2595</a></b>.</p>
       </div>
       <div class="trust"><span>🔒 Карта чрез myPOS или банков превод</span><span>📩 Доставка на имейл</span><span>📄 PDF формат</span></div>
+      <div class="help">Проблем с поръчката, плащането или файловете? Обади се на <b><a href="tel:+359882872595">+359 88 287 2595</a></b> и кажи номера на поръчката си.</div>
     </form>
   </div>
 </section>
@@ -561,7 +565,8 @@ summary:after{color:var(--aqua)}
     <h2 style="text-align:center">Често задавани въпроси</h2>
     <div class="faq-list">
       <details><summary>В какъв формат са картите?</summary><p>Всеки том е един общ PDF файл с активно съдържание и връзки между картите. Можеш да го четеш на компютър, таблет или телефон, или да отпечаташ избрани карти във формат A4.</p></details>
-      <details><summary>Кога ще получа файловете?</summary><p>След успешно плащане ще получиш избраните файлове на имейла, който си посочил във формата за поръчка.</p></details>
+      <details><summary>Кога ще получа файловете?</summary><p>Ще ги получиш на имейла, който си посочил във формата за поръчка: при плащане с карта — след успешното плащане, при банков превод — до 1–2 работни дни след като получим превода.</p></details>
+      <details><summary>Какво да направя, ако има проблем с поръчката или плащането?</summary><p>Обади се на <a href="tel:+359882872595">+359 88 287 2595</a> и кажи номера на поръчката си — той се показва във формата при поръчване (например PM-T4-MI-1612). С него ще намерим поръчката ти веднага.</p></details>
       <details><summary>Мога ли първо да купя един том, а после останалите?</summary><p>Да. Но ако мислиш, че ще ти трябват повече от два-три тома, пълният комплект излиза по-изгодно от отделните покупки.</p></details>
       <details><summary>Подходящо ли е, ако тепърва започвам с психологията?</summary><p>Да — започни с Том I · Въведение в психологията. Той подрежда основните понятия, перспективи и изследователски методи, на които стъпват останалите томове.</p></details>
       <details><summary>Заменя ли PSYCHO MAPS учебниците и лекциите?</summary><p>Не — картите са помагало за разбиране, подреждане и преговор. Те ти помагат да видиш връзките и да провериш дали можеш да обясниш темата със свои думи.</p></details>
@@ -572,7 +577,7 @@ summary:after{color:var(--aqua)}
 <footer>
   <div class="wrap">
     <div class="fbrand"><span class="logo"><img src="img/logo-icon.svg" alt="">Psytoria</span><span class="sep"></span><span>PSYCHO MAPS – визуална енциклопедия на психологията</span></div>
-    <div>© <span id="yr"></span> Psytoria. Всички права запазени.</div>
+    <div>Връзка: <a href="tel:+359882872595">+359 88 287 2595</a> · © <span id="yr"></span> Psytoria. Всички права запазени.</div>
   </div>
 </footer>
 
