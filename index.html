@@ -255,7 +255,7 @@ input[type=email]:focus,input[type=text]:focus{outline:none;border-color:var(--w
 .contacts .ct:hover{border-color:var(--aqua,#2EC4C9);text-decoration:none}
 .contacts .vb{color:#fff;background:#7360F2;border-color:#7360F2}.contacts .wa{color:#fff;background:#25D366;border-color:#25D366}
 .contacts .vb:hover,.contacts .wa:hover{filter:brightness(1.06)}
-details a[href^="mailto"],.bankbox a[href^="mailto"],footer a{color:var(--navy,#14376B);font-weight:700;text-decoration:none}
+details a[href^="mailto"],.chk a,.bankbox a[href^="mailto"],footer a{color:var(--navy,#14376B);font-weight:700;text-decoration:none}
 .flegal{flex-basis:100%;font-size:13px;line-height:1.6;color:var(--muted)}.flegal b{color:var(--ink2);font-weight:700}
 .pays .o small b{color:var(--ink2);font-weight:700}
 .notice{display:none;margin-top:14px;font-size:14px;background:var(--yellow);padding:12px 16px;border-radius:12px}
@@ -429,7 +429,7 @@ summary:after{color:var(--aqua)}
         <li><i>1</i><span><b>Чети на екран</b> — съдържанието и препратките са кликаеми, прескачаш между свързани карти.</span></li>
         <li><i>2</i><span><b>Отвори само темата</b>, която ти трябва за упражнението или изпита.</span></li>
         <li><i>3</i><span><b>Отпечатай</b> избраните карти във формат A4.</span></li>
-        <li><i>4</i><span><b>Получаваш файловете на имейл</b> веднага след плащане.</span></li>
+        <li><i>4</i><span><b>Получаваш файловете на имейл</b> до 1 работен ден след плащане.</span></li>
       </ul>
     </div>
     <div class="modes-box reveal">
@@ -531,13 +531,15 @@ summary:after{color:var(--aqua)}
       </div>
       <div class="hint">След плащане ще получиш избраните файлове на този имейл.</div>
 
-      <label class="chk"><input type="checkbox" id="gdpr" required><span>Съгласен/на съм личните ми данни (име и имейл) да бъдат обработвани за изпълнение на поръчката и изпращане на файловете. <b>*</b></span></label>
+      <label class="chk"><input type="checkbox" id="gdpr" required><span>Съгласен/на съм личните ми данни (име и имейл) да бъдат обработвани за изпълнение на поръчката и изпращане на файловете, съгласно <a href="privacy.html" target="_blank">Политиката за поверителност</a>. <b>*</b></span></label>
       <div class="err" id="gdprErr">Нужно е съгласието ти, за да изпратим файловете.</div>
+      <label class="chk"><input type="checkbox" id="terms" required><span>Приемам <a href="terms.html" target="_blank">Общите условия</a> и искам файловете да ми бъдат изпратени преди изтичане на 14-дневния срок за отказ. Разбирам, че след като ги получа, губя правото си на отказ. <b>*</b></span></label>
+      <div class="err" id="termsErr">Нужно е да приемеш Общите условия, за да продължиш.</div>
       <label class="chk"><input type="checkbox" id="news"><span>Искам да получавам новини за нови томове и отстъпки. Мога да се отпиша по всяко време.</span></label>
 
       <div class="step" style="margin-top:30px"><i>3</i>Начин на плащане</div>
       <div class="opts pays" id="pays" role="radiogroup">
-        <label class="o sel"><input type="radio" name="pay" value="card" checked><span class="t">Карта<small>Visa, Mastercard и други · сигурно плащане чрез myPOS · файловете идват веднага след плащането · в разписката и извлечението плащането се вижда като <b>ЕЛЕГАНСА ЕООД</b></small></span><span class="pi">💳</span></label>
+        <label class="o sel"><input type="radio" name="pay" value="card" checked><span class="t">Карта<small>Visa, Mastercard и други · сигурно плащане чрез myPOS · файловете идват на имейла ти до 1 работен ден · в разписката и извлечението плащането се вижда като <b>ЕЛЕГАНСА ЕООД</b></small></span><span class="pi">💳</span></label>
         <label class="o"><input type="radio" name="pay" value="bank"><span class="t">Банков превод<small>Ще видиш банковите данни след като потвърдиш поръчката · файловете идват до 1–2 работни дни след получаване на превода</small></span><span class="pi">🏦</span></label>
       </div>
 
@@ -586,7 +588,7 @@ summary:after{color:var(--aqua)}
   <div class="wrap">
     <div class="fbrand"><span class="logo"><img src="img/logo-icon.svg" alt="">Psytoria</span><span class="sep"></span><span>PSYCHO MAPS – визуална енциклопедия на психологията</span></div>
     <div class="fcontact">Връзка: <a href="tel:+359882872595">+359 88 287 2595</a> · <a href="viber://chat?number=%2B359882872595">Viber</a> · <a href="https://wa.me/359882872595?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D0%B5%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BC%D0%B0%D0%BC%20%D0%B2%D1%8A%D0%BF%D1%80%D0%BE%D1%81%20%D0%B7%D0%B0%20PSYCHO%20MAPS." target="_blank" rel="noopener">WhatsApp</a> · <a href="mailto:vqramihova04@gmail.com?subject=PSYCHO%20MAPS%20%E2%80%93%20%D0%B2%D1%8A%D0%BF%D1%80%D0%BE%D1%81%20%D0%B7%D0%B0%20%D0%BF%D0%BE%D1%80%D1%8A%D1%87%D0%BA%D0%B0">vqramihova04@gmail.com</a></div>
-    <div class="flegal">Psytoria е търговска марка на <b>ЕЛЕГАНСА ЕООД</b> · ЕИК 148113507 · гр. Варна 9023, жк. Владислав Варненчик, бл. 205, вх. 3, ет. 3<br>© <span id="yr"></span> Psytoria. Всички права запазени.</div>
+    <div class="flegal">Psytoria е търговска марка на <b>ЕЛЕГАНСА ЕООД</b> · ЕИК 148113507 · гр. Варна 9023, жк. Владислав Варненчик, бл. 205, вх. 3, ет. 3<br>© <span id="yr"></span> Psytoria. Всички права запазени. · <a href="terms.html">Общи условия</a> · <a href="privacy.html">Политика за поверителност</a></div>
   </div>
 </footer>
 
@@ -615,7 +617,7 @@ async function saveLead(lead){
   try{
     const r=await fetch(FORMSPREE_ENDPOINT,{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/json"},
       body:JSON.stringify({"Номер на поръчка":lead.ref,"Плащане":lead.pay==="bank"?"Банков превод":"Карта (myPOS)","Име":lead.name,email:lead.email,"Продукт":lead.item,"Цена":lead.price.toFixed(2)+" €",
-        "Бюлетин":lead.newsletter?"Да":"Не","Съгласие GDPR":"Да","Дата":lead.date,_subject:"PSYCHO MAPS "+lead.ref+" ("+(lead.pay==="bank"?"превод":"карта")+"): "+lead.item+" – "+lead.name})});
+        "Бюлетин":lead.newsletter?"Да":"Не","Съгласие GDPR":"Да","Общи условия и отказ от 14 дни":"Да","Дата":lead.date,_subject:"PSYCHO MAPS "+lead.ref+" ("+(lead.pay==="bank"?"превод":"карта")+"): "+lead.item+" – "+lead.name})});
     return r.ok;
   }catch(e){return false;}
 }
@@ -720,7 +722,7 @@ const $=x=>document.getElementById(x);
 const validName=()=>$("name").value.trim().length>=2;
 const validEmail=()=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($("email").value.trim());
 function syncBtn(){
-  const ok=validName()&&validEmail()&&$("gdpr").checked,b=$("payBtn");
+  const ok=validName()&&validEmail()&&$("gdpr").checked&&$("terms").checked,b=$("payBtn");
   b.classList.toggle("off",!ok);b.setAttribute("aria-disabled",String(!ok));
   b.textContent=!ok?"Попълни данните, за да продължиш":payMethod()==="bank"?"Потвърди и виж данните за превод →":"Продължи към плащане →";
 }
@@ -732,17 +734,18 @@ document.querySelectorAll(".bankbox .cp").forEach(btn=>btn.addEventListener("cli
   try{await navigator.clipboard.writeText(t);}catch(e){const r=document.createRange();r.selectNodeContents($(btn.dataset.cp));const sl=getSelection();sl.removeAllRanges();sl.addRange(r);try{document.execCommand("copy")}catch(_){}}
   btn.textContent="Копирано ✓";btn.classList.add("ok");setTimeout(()=>{btn.textContent="Копирай";btn.classList.remove("ok")},1600);
 }));
-["name","email","gdpr"].forEach(x=>{$(x).addEventListener("input",syncBtn);$(x).addEventListener("change",syncBtn)});
+["name","email","gdpr","terms"].forEach(x=>{$(x).addEventListener("input",syncBtn);$(x).addEventListener("change",syncBtn)});
 syncBtn();
 let sending=false;
 document.getElementById("orderForm").addEventListener("submit",async e=>{
   e.preventDefault();
   if(sending)return;
-  const nm=$("name"),em=$("email"),gd=$("gdpr");
+  const nm=$("name"),em=$("email"),gd=$("gdpr"),tm=$("terms");
   const checks=[
     [nm,"nameErr",nm.value.trim().length>=2],
     [em,"emailErr",/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim())],
-    [gd,"gdprErr",gd.checked]];
+    [gd,"gdprErr",gd.checked],
+    [tm,"termsErr",tm.checked]];
   let first=null;
   checks.forEach(([el,er,ok])=>{$(er).style.display=ok?"none":"block";if(!ok&&!first)first=el;});
   if(first){first.focus();return;}
